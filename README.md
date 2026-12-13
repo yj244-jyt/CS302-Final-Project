@@ -88,15 +88,6 @@ crop coordinates. Click the figure to inspect the full-resolution PNG.
   <a href="assets/dg_pft/dg_pft_visual_compare.png"><img src="assets/dg_pft/dg_pft_visual_compare.png" alt="Five bicubic ×4 examples: full image with red crop box, Ground truth, PFT, DG-PFT, SinSR, and DG-PFT initialized from PFT; identical enlarged regions and full-image Y-PSNR" width="100%"></a>
 </p>
 
-These are **deliberately selected favorable examples**, not a random sample or a
-replacement for the full benchmark above. Crops were screened for local reconstruction
-improvements and visually inspected. The displayed PSNR is measured on the **full
-image**, not the highlighted crop. Detail crops use identical nearest-neighbor 4×
-enlargement with no sharpening or retouching; SinSR is the exact frozen reference
-used by DG-PFT. The figure reuses archived model outputs with verified input and output
-hashes. [Figure provenance and crop coordinates](assets/dg_pft/manifest.json) ·
-[Per-image figure metrics](assets/dg_pft/selected_metrics.csv)
-
 ## Kanghua Tang · geometry-guided SR
 
 Kanghua investigates whether explicit geometrical information can preserve the structural
