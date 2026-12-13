@@ -27,6 +27,10 @@ The external repositories contain the runnable experiment code, reported results
 instructions. Please follow their individual README files for environment setup and
 reproduction commands.
 
+The repository root also provides two quick entry points: [DG-PFT.md](DG-PFT.md) for
+Yitian's experiment and [geometry-guided-sr.md](geometry-guided-sr.md) for Kanghua's
+experiment. Each page links directly to its third-party GitHub repository.
+
 ## Scope
 
 The project compares model fusion and structural guidance under two commonly used SR
