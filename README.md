@@ -59,11 +59,6 @@ degradation is unknown.
 
 → **[Open the geometry-guided-sr experiment repository](https://github.com/kanghua0127/geometry-guided-sr)**
 
-Kanghua investigates whether explicit geometrical information can preserve the structural
-shape of real-world images during reconstruction. Freezing the one-step Real-ISR diffusion
-backbone **PiSA-SR** (CVPR'25, `SD 2.1-base`), this work introduces a decoupled two-stage
-plug-in framework trained on `DIV2K` with online Real-ESRGAN-style realistic degradations:
-
 - **Stage 1 — Shared Dual-Draft Structure Predictor (`StructPriorPredictorV2`):** compares
   `PiSA-SR`'s pixel-faithful draft ($I_{\text{pix}}$) and semantic-generative draft
   ($I_{\text{sem}}$) together with frozen `DINOv2-small` features to predict HR-level edge
