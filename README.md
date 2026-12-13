@@ -80,9 +80,7 @@ the sole cause of the gain. See the experiment repository for the full protocol.
 
 Five examples highlight wing contours, vehicle detail, and repeated architectural
 structures. Columns compare **Ground truth, PFT, DG-PFT, SinSR, and the
-25K + 25K initialization ablation**. As in the geometry-guided comparison below,
-the first column marks the detail region with a red box; every model uses the same
-crop coordinates. Click the figure to inspect the full-resolution PNG.
+25K + 25K initialization ablation**.
 
 <p align="center">
   <a href="assets/dg_pft/dg_pft_visual_compare.png"><img src="assets/dg_pft/dg_pft_visual_compare.png" alt="Five bicubic ×4 examples: full image with red crop box, Ground truth, PFT, DG-PFT, SinSR, and DG-PFT initialized from PFT; identical enlarged regions and full-image Y-PSNR" width="100%"></a>
