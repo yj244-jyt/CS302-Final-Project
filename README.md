@@ -106,15 +106,6 @@ The Nano Banana Pro image is shown as a generative SR example. The Set5 pair is 
 corresponding controlled bicubic ×4 reference used to make the task distinction concrete;
 it is not presented as a pixel-aligned evaluation of the generative image.
 
-## Reproducibility and attribution
-
-- Use the [DG-PFT README](https://github.com/yj244-jyt/DG-PFT#readme) for installation,
-  checkpoints, inference, evaluation, and dataset hashes for Yitian’s experiment.
-- Use the [geometry-guided-sr README](https://github.com/kanghua0127/geometry-guided-sr#readme)
-  for Kanghua’s model, data preparation, and real-world SR evaluation protocol.
-- Code and assets remain under the licenses and attribution requirements of their respective
-  upstream repositories. This overview repository links to those sources rather than
-  duplicating their implementation or large training datasets.
 
 ## Kanghua Tang · geometry-guided SR
 
@@ -160,6 +151,16 @@ perceptual and composite `P5` quality), while requiring only `4.3–4.5 GB` peak
 </p>
 
 → **[Open the geometry-guided-sr experiment repository](https://github.com/kanghua0127/geometry-guided-sr)** · **[Pretrained Weights (`v1.0` Release)](https://github.com/kanghua0127/geometry-guided-sr/releases/tag/v1.0)** · **[Full Research Report](https://github.com/kanghua0127/geometry-guided-sr/blob/main/docs/research_report.md)**
+
+## Reproducibility and attribution
+
+- Use the [DG-PFT README](https://github.com/yj244-jyt/DG-PFT#readme) for installation,
+  checkpoints, inference, evaluation, and dataset hashes for Yitian’s experiment.
+- Use the [geometry-guided-sr README](https://github.com/kanghua0127/geometry-guided-sr#readme)
+  for Kanghua’s model, data preparation, and real-world SR evaluation protocol.
+- Code and assets remain under the licenses and attribution requirements of their respective
+  upstream repositories. This overview repository links to those sources rather than
+  duplicating their implementation or large training datasets.
 
 ## Authors
 
