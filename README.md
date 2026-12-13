@@ -50,6 +50,53 @@ Transformer remains responsible for precise image restoration.
 
 → **[Open the DG-PFT experiment repository](https://github.com/yj244-jyt/DG-PFT)**
 
+- **Frozen diffusion reference — SinSR:** generates a one-step ×4 RGB reference
+  from the same low-resolution input; its weights remain frozen.
+- **Trainable reconstruction — DG-PFT (`822.1K` parameters):** a compact reference
+  encoder and windowed cross-attention inject diffusion features into PFT through a
+  learnable residual gate initialized at $\gamma_0=0.25$. The PFT backbone and adapter
+  train jointly, keeping the Transformer responsible for the final reconstruction.
+- **PFT baseline (`792.4K`) and initialization ablation:** compare 50K updates of
+  PFT, 50K joint updates of DG-PFT from scratch, and 25K PFT pretraining followed by
+  25K joint DG-PFT updates. The latter is labeled **DG-PFT (25K + 25K)** below.
+
+### Bicubic ×4 Results (`219 images`: `Set5` + `Set14` + `B100` + `Urban100`)
+
+| Method | Reconstruction Params¹ | Training Progress | Y-PSNR↑ | Y-SSIM↑ | LPIPS↓ | RGB MAE↓ |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| PFT (baseline) | `792.4K` | 50K | 26.4923 | 0.75330 | 0.30292 | 0.03645 |
+| **DG-PFT (Ours)** | `822.1K` | 50K joint | **26.5307** | **0.75473** | **0.30010** | **0.03630** |
+| DG-PFT (25K + 25K) | `822.1K` | 25K pretrain + 25K joint | 26.5202 | 0.75427 | 0.30121 | 0.03636 |
+
+DG-PFT improves all four aggregate metrics over the PFT baseline, with a modest
+**+0.0384 dB** average Y-PSNR gain. Results average all 219 images equally, using EMA
+checkpoints and a four-pixel border crop. PSNR/SSIM use rounded uint8 Y; LPIPS-Alex
+and RGB MAE use continuous RGB outputs. ¹ Counts exclude the frozen SinSR generator
+and VQ autoencoder. The historical PFT and DG-PFT training runs used different sparse
+backward implementations, so this comparison does not isolate diffusion guidance as
+the sole cause of the gain. See the experiment repository for the full protocol.
+
+### Selected visual comparisons
+
+Five examples highlight wing contours, vehicle detail, and repeated architectural
+structures. Columns compare **Ground truth, PFT, DG-PFT, SinSR, and the
+25K + 25K initialization ablation**. As in the geometry-guided comparison below,
+the first column marks the detail region with a red box; every model uses the same
+crop coordinates. Click the figure to inspect the full-resolution PNG.
+
+<p align="center">
+  <a href="assets/dg_pft/dg_pft_visual_compare.png"><img src="assets/dg_pft/dg_pft_visual_compare.png" alt="Five bicubic ×4 examples: full image with red crop box, Ground truth, PFT, DG-PFT, SinSR, and DG-PFT initialized from PFT; identical enlarged regions and full-image Y-PSNR" width="100%"></a>
+</p>
+
+These are **deliberately selected favorable examples**, not a random sample or a
+replacement for the full benchmark above. Crops were screened for local reconstruction
+improvements and visually inspected. The displayed PSNR is measured on the **full
+image**, not the highlighted crop. Detail crops use identical nearest-neighbor 4×
+enlargement with no sharpening or retouching; SinSR is the exact frozen reference
+used by DG-PFT. The figure reuses archived model outputs with verified input and output
+hashes. [Figure provenance and crop coordinates](assets/dg_pft/manifest.json) ·
+[Per-image figure metrics](assets/dg_pft/selected_metrics.csv)
+
 ## Kanghua Tang · geometry-guided SR
 
 Kanghua investigates whether explicit geometrical information can preserve the structural
@@ -94,8 +141,6 @@ perceptual and composite `P5` quality), while requiring only `4.3–4.5 GB` peak
 <p align="center">
   <img src="https://raw.githubusercontent.com/kanghua0127/geometry-guided-sr/main/docs/figures/realworld193_visual_compare.png" alt="Real-World Combined-193 qualitative comparison" width="100%">
 </p>
-
-→ **[Open the geometry-guided-sr experiment repository](https://github.com/kanghua0127/geometry-guided-sr)** · **[Pretrained Weights (`v1.0` Release)](https://github.com/kanghua0127/geometry-guided-sr/releases/tag/v1.0)** · **[Full Research Report](https://github.com/kanghua0127/geometry-guided-sr/blob/main/docs/research_report.md)**
 
 ## Main conclusion: why can a Transformer score higher PSNR than a diffusion model?
 

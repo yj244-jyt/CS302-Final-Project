@@ -1,0 +1,382 @@
+{
+  "source_run": "A_gamma025_scratch_50k/joint_evaluation_50k",
+  "source_files": {
+    "manifest.json": "c849d8655369bcd36eba92d4a1655891e286f419244ee5e69ca853c704c441f5",
+    "per_image.json": "33af9a7ec54ba16b6befb0488ba57b8d99a7fb655330e7b6130ea3d7162850d7",
+    "summary.json": "f8a4db9616d819b18b8804ddb0e07fcb7d7d89c1098875a96a1ae2a373dd4c3e"
+  },
+  "script_sha256": "8b8f5798fc4a847e2f6cbf2454fffb9f870bfc4967a0a737bccf6b064a0dfd91",
+  "protocol": "Archived EMA outputs; identical LR and SinSR v2 input hashes; GT trimmed at bottom/right to LR x4. Full-image Y-PSNR, border 4. All detail crops use identical 96x96 coordinates and nearest-neighbor x4.",
+  "selection": "Five deliberately favorable examples, selected after inspecting archived per-image PSNR/LPIPS gains and shared detail crops. Crops were screened using local RGB squared-error improvement and visually inspected. These examples are not a random sample or an aggregate benchmark.",
+  "checkpoints": {
+    "A_gamma025_scratch_50K": {
+      "path": "/home/users/jinyitian/school/HW/Project/PFT-SR/experiments/A_gamma025_scratch_50k/models/net_g_50000.pth",
+      "sha256": "1c39a56ec622afb7d357d929e8251592cca64ce83019c7f98373fd5373ceb9f6",
+      "key": "params_ema",
+      "iteration": 50000
+    },
+    "A_from_B0_25K_gamma025_50K": {
+      "path": "/home/users/jinyitian/school/HW/Project/PFT-SR/experiments/A_from_B0_25k_gamma025_50k/models/net_g_50000.pth",
+      "sha256": "b3868929372ff6c09ce60c41f0d858eeb8d72fd48d6bc52be463d79054f7d49b",
+      "key": "params_ema",
+      "iteration": 50000
+    },
+    "B0_50K": {
+      "path": "/home/users/jinyitian/school/HW/Project/PFT-SR/experiments/104_PFT_light_SRx4_B0/models/net_g_50000.pth",
+      "sha256": "f3d32f6d162bbeeb0df66acd8b615918d1a7e723e56fcb204bd3a4bd07d2f6a9",
+      "key": "params_ema",
+      "iteration": 50000
+    }
+  },
+  "cases": [
+    {
+      "dataset": "Set5",
+      "image": "butterfly.png",
+      "crop_xyxy": [
+        32,
+        128,
+        128,
+        224
+      ],
+      "original_gt_size": [
+        256,
+        256
+      ],
+      "aligned_size": [
+        256,
+        256
+      ],
+      "inputs": {
+        "lr": {
+          "path": "inputs/lr/Set5/butterfly.png",
+          "sha256": "5f70e1e1e7e9bef23ff8d35e57dab5fa07cc08c8b5bb85fa3a15aa8550bfb2e0"
+        },
+        "gt": {
+          "path": "inputs/gt/Set5/butterfly.png",
+          "sha256": "487d841c9dbc46c7ab496c319ec1f13268de7ea7e02f94ae18781ca86a5abd0d"
+        },
+        "reference": {
+          "path": "inputs/reference/Set5/butterfly.png",
+          "sha256": "ef495a53557842bd52ffef0b1cba5e5b58cefd9fa5fee5b04e509aeb29ec94a3"
+        }
+      },
+      "panels": [
+        {
+          "model": "gt",
+          "label": "Ground truth",
+          "source": "inputs/gt/Set5/butterfly.png",
+          "sha256": "487d841c9dbc46c7ab496c319ec1f13268de7ea7e02f94ae18781ca86a5abd0d"
+        },
+        {
+          "model": "B0_50K",
+          "label": "PFT",
+          "source": "images/B0_50K/Set5/butterfly.png",
+          "sha256": "000846635db542d093f1ef561d8f1d2f66b8ea35f5d2a6ce4ecc51a28f4e348d",
+          "full_image_y_psnr": 28.656839250084193
+        },
+        {
+          "model": "A_gamma025_scratch_50K",
+          "label": "DG-PFT (Ours)",
+          "source": "images/A_gamma025_scratch_50K/Set5/butterfly.png",
+          "sha256": "7d8ee7dd005c96ec9214b13fa727fde0c9dc1dc1b62a5c7835bc9d67c0adff3a",
+          "full_image_y_psnr": 28.73379558105732
+        },
+        {
+          "model": "reference",
+          "label": "SinSR",
+          "source": "inputs/reference/Set5/butterfly.png",
+          "sha256": "ef495a53557842bd52ffef0b1cba5e5b58cefd9fa5fee5b04e509aeb29ec94a3",
+          "full_image_y_psnr": 25.448109237966584
+        },
+        {
+          "model": "A_from_B0_25K_gamma025_50K",
+          "label": "DG-PFT (25K + 25K)",
+          "source": "images/A_from_B0_25K_gamma025_50K/Set5/butterfly.png",
+          "sha256": "24cdfacca03199246b5e5b4a55b5be58816e2d02bd6dd3d356578093db816152",
+          "full_image_y_psnr": 28.592199916976178
+        }
+      ]
+    },
+    {
+      "dataset": "B100",
+      "image": "21077.png",
+      "crop_xyxy": [
+        272,
+        48,
+        368,
+        144
+      ],
+      "original_gt_size": [
+        481,
+        321
+      ],
+      "aligned_size": [
+        480,
+        320
+      ],
+      "inputs": {
+        "lr": {
+          "path": "inputs/lr/B100/21077.png",
+          "sha256": "40eb8ac4dfa46ba9b51b85423ecb6bc45524c0b5282f076d1d0f554d9f693d98"
+        },
+        "gt": {
+          "path": "inputs/gt/B100/21077.png",
+          "sha256": "efbcb87a41f51420478c9facf17cab60a4b2689bab275bca5a8d049a8b592858"
+        },
+        "reference": {
+          "path": "inputs/reference/B100/21077.png",
+          "sha256": "6ac2ec5a6e6a81423d73dd3e5290b8930a41bf8f866291a9f65340bc626e548e"
+        }
+      },
+      "panels": [
+        {
+          "model": "gt",
+          "label": "Ground truth",
+          "source": "inputs/gt/B100/21077.png",
+          "sha256": "efbcb87a41f51420478c9facf17cab60a4b2689bab275bca5a8d049a8b592858"
+        },
+        {
+          "model": "B0_50K",
+          "label": "PFT",
+          "source": "images/B0_50K/B100/21077.png",
+          "sha256": "896c33a9e93cb322b891a0ab87e35a823de7484a691cb0af973d903971952a25",
+          "full_image_y_psnr": 25.67006283535209
+        },
+        {
+          "model": "A_gamma025_scratch_50K",
+          "label": "DG-PFT (Ours)",
+          "source": "images/A_gamma025_scratch_50K/B100/21077.png",
+          "sha256": "7ccecaa7a64ac24988967007d0daaf6bd97714c9484b9d1eb9ce6f4d55972c73",
+          "full_image_y_psnr": 25.81879817852672
+        },
+        {
+          "model": "reference",
+          "label": "SinSR",
+          "source": "inputs/reference/B100/21077.png",
+          "sha256": "6ac2ec5a6e6a81423d73dd3e5290b8930a41bf8f866291a9f65340bc626e548e",
+          "full_image_y_psnr": 23.225909255263684
+        },
+        {
+          "model": "A_from_B0_25K_gamma025_50K",
+          "label": "DG-PFT (25K + 25K)",
+          "source": "images/A_from_B0_25K_gamma025_50K/B100/21077.png",
+          "sha256": "46cb1fe34c249192358f982ab5ec499a2cffdfaab17cbd94aad2ba1b5c6d592f",
+          "full_image_y_psnr": 25.77156399470126
+        }
+      ]
+    },
+    {
+      "dataset": "Urban100",
+      "image": "img_073.png",
+      "crop_xyxy": [
+        592,
+        64,
+        688,
+        160
+      ],
+      "original_gt_size": [
+        1024,
+        764
+      ],
+      "aligned_size": [
+        1024,
+        764
+      ],
+      "inputs": {
+        "lr": {
+          "path": "inputs/lr/Urban100/img_073.png",
+          "sha256": "af3997ff473fd515c088ef7cd2953fdc322f54afdb33d953a0b0d937c647318f"
+        },
+        "gt": {
+          "path": "inputs/gt/Urban100/img_073.png",
+          "sha256": "1da7a91b159d23b6932fa29f71832c801f101a70e7555f194f5174ade9d75bdf"
+        },
+        "reference": {
+          "path": "inputs/reference/Urban100/img_073.png",
+          "sha256": "3f3a3e46a80692cb6f5adfe7e07081b59829928339b61bcb4f4c076a1add1c0f"
+        }
+      },
+      "panels": [
+        {
+          "model": "gt",
+          "label": "Ground truth",
+          "source": "inputs/gt/Urban100/img_073.png",
+          "sha256": "1da7a91b159d23b6932fa29f71832c801f101a70e7555f194f5174ade9d75bdf"
+        },
+        {
+          "model": "B0_50K",
+          "label": "PFT",
+          "source": "images/B0_50K/Urban100/img_073.png",
+          "sha256": "a7b844bd703a1ba65c7c66a5a25096427511fd922420655a5e60fd35ffab433a",
+          "full_image_y_psnr": 19.86316259194732
+        },
+        {
+          "model": "A_gamma025_scratch_50K",
+          "label": "DG-PFT (Ours)",
+          "source": "images/A_gamma025_scratch_50K/Urban100/img_073.png",
+          "sha256": "3a0986df825ec26b4caa5351446d627fcf5c5c877d65f68e6fa755d6bc2e9abd",
+          "full_image_y_psnr": 20.69277666423315
+        },
+        {
+          "model": "reference",
+          "label": "SinSR",
+          "source": "inputs/reference/Urban100/img_073.png",
+          "sha256": "3f3a3e46a80692cb6f5adfe7e07081b59829928339b61bcb4f4c076a1add1c0f",
+          "full_image_y_psnr": 18.384669103561755
+        },
+        {
+          "model": "A_from_B0_25K_gamma025_50K",
+          "label": "DG-PFT (25K + 25K)",
+          "source": "images/A_from_B0_25K_gamma025_50K/Urban100/img_073.png",
+          "sha256": "56e617c707c71b9fdd7749b78854f9d539d13dd8ab6a84fd74f2ee5847b07b99",
+          "full_image_y_psnr": 20.376951557905173
+        }
+      ]
+    },
+    {
+      "dataset": "Urban100",
+      "image": "img_055.png",
+      "crop_xyxy": [
+        640,
+        448,
+        736,
+        544
+      ],
+      "original_gt_size": [
+        1024,
+        768
+      ],
+      "aligned_size": [
+        1024,
+        768
+      ],
+      "inputs": {
+        "lr": {
+          "path": "inputs/lr/Urban100/img_055.png",
+          "sha256": "130e732e8d94f363b6346ca8e98aeb0dff1c1f7e67d3c00227cd5ca5db07c651"
+        },
+        "gt": {
+          "path": "inputs/gt/Urban100/img_055.png",
+          "sha256": "a3ecf3b50b2866e3643426d539a0d5fd4bd49df8753cdd85c1482d4c5fbb3c1b"
+        },
+        "reference": {
+          "path": "inputs/reference/Urban100/img_055.png",
+          "sha256": "502eb6a53718723044b71841f83ca9bc53bb73e0ab7127c68d727c9e50eb5eb0"
+        }
+      },
+      "panels": [
+        {
+          "model": "gt",
+          "label": "Ground truth",
+          "source": "inputs/gt/Urban100/img_055.png",
+          "sha256": "a3ecf3b50b2866e3643426d539a0d5fd4bd49df8753cdd85c1482d4c5fbb3c1b"
+        },
+        {
+          "model": "B0_50K",
+          "label": "PFT",
+          "source": "images/B0_50K/Urban100/img_055.png",
+          "sha256": "57cebf3490d29f165631bc722fc2c6e086a6295358b0df52474156c6bb054fd3",
+          "full_image_y_psnr": 32.43484588415492
+        },
+        {
+          "model": "A_gamma025_scratch_50K",
+          "label": "DG-PFT (Ours)",
+          "source": "images/A_gamma025_scratch_50K/Urban100/img_055.png",
+          "sha256": "875cfcb6101b8266fac736e2e9bd2b1c64fdd7b89504fbd955a388cece71e7ae",
+          "full_image_y_psnr": 32.95460066653915
+        },
+        {
+          "model": "reference",
+          "label": "SinSR",
+          "source": "inputs/reference/Urban100/img_055.png",
+          "sha256": "502eb6a53718723044b71841f83ca9bc53bb73e0ab7127c68d727c9e50eb5eb0",
+          "full_image_y_psnr": 29.3479283585088
+        },
+        {
+          "model": "A_from_B0_25K_gamma025_50K",
+          "label": "DG-PFT (25K + 25K)",
+          "source": "images/A_from_B0_25K_gamma025_50K/Urban100/img_055.png",
+          "sha256": "336d2d964a2515578bf802ca0e1d69a98bdf294f92ffe4b26ef88355d607dbd4",
+          "full_image_y_psnr": 32.718334930458624
+        }
+      ]
+    },
+    {
+      "dataset": "Urban100",
+      "image": "img_099.png",
+      "crop_xyxy": [
+        448,
+        256,
+        544,
+        352
+      ],
+      "original_gt_size": [
+        1024,
+        804
+      ],
+      "aligned_size": [
+        1024,
+        804
+      ],
+      "inputs": {
+        "lr": {
+          "path": "inputs/lr/Urban100/img_099.png",
+          "sha256": "2a1df4f495e93b724c77797757c081d2f668a45a30f7d301ee453afa971c1d8b"
+        },
+        "gt": {
+          "path": "inputs/gt/Urban100/img_099.png",
+          "sha256": "22477f5eb9af4479aae1f988ce421572d65b6d8e1aff4824336a41169e19d801"
+        },
+        "reference": {
+          "path": "inputs/reference/Urban100/img_099.png",
+          "sha256": "7b20e7a7268e6828b10455c8242328e5d3eab2bc238e74f368604e2116fdbf28"
+        }
+      },
+      "panels": [
+        {
+          "model": "gt",
+          "label": "Ground truth",
+          "source": "inputs/gt/Urban100/img_099.png",
+          "sha256": "22477f5eb9af4479aae1f988ce421572d65b6d8e1aff4824336a41169e19d801"
+        },
+        {
+          "model": "B0_50K",
+          "label": "PFT",
+          "source": "images/B0_50K/Urban100/img_099.png",
+          "sha256": "94ff25cbdf8db67f848969c5030883704c98ca02556360a1402b78a4fad23c86",
+          "full_image_y_psnr": 25.551589648025374
+        },
+        {
+          "model": "A_gamma025_scratch_50K",
+          "label": "DG-PFT (Ours)",
+          "source": "images/A_gamma025_scratch_50K/Urban100/img_099.png",
+          "sha256": "4444e6b222904c11c94787ce323f90a81398fc6be3a177a4a5ac1f53dc4d555d",
+          "full_image_y_psnr": 25.910709032561098
+        },
+        {
+          "model": "reference",
+          "label": "SinSR",
+          "source": "inputs/reference/Urban100/img_099.png",
+          "sha256": "7b20e7a7268e6828b10455c8242328e5d3eab2bc238e74f368604e2116fdbf28",
+          "full_image_y_psnr": 22.60312071206318
+        },
+        {
+          "model": "A_from_B0_25K_gamma025_50K",
+          "label": "DG-PFT (25K + 25K)",
+          "source": "images/A_from_B0_25K_gamma025_50K/Urban100/img_099.png",
+          "sha256": "604e8a5f7f0d9daa28d99980465bc8aadc2512c3c6b73d50e59fe26007080f9a",
+          "full_image_y_psnr": 25.753253228909465
+        }
+      ]
+    }
+  ],
+  "pixel_identity_verified": true,
+  "figure": {
+    "file": "dg_pft_visual_compare.png",
+    "sha256": "1c65a986310e23b1e81a68fe7b8f301ccf0fd7d493aa41421a917d3cd0663bdd",
+    "size": [
+      2498,
+      2579
+    ]
+  }
+}
