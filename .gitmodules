@@ -1,0 +1,6 @@
+[submodule "DG-PFT"]
+	path = DG-PFT
+	url = https://github.com/yj244-jyt/DG-PFT.git
+[submodule "geometry-guided-sr"]
+	path = geometry-guided-sr
+	url = https://github.com/kanghua0127/geometry-guided-sr.git
